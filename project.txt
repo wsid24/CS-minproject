@@ -1,0 +1,25 @@
+What is this project about?
+---------------------------
+This project is an educational mini-website built with a Python framework called "Flask" and a simple database called "SQLite". Its main purpose is to demonstrate a common and dangerous security flaw called "SQL Injection" (often abbreviated as SQLi), and to show how to easily fix it.
+
+How does it work?
+-----------------
+The website is like a simple online store where you can search for products by their category (e.g., Electronics, Furniture, Apparel). 
+
+Behind the scenes, the website asks the database to find products using a database language called SQL.
+
+The site has two different search pages:
+
+1. The Vulnerable Search (/search)
+   - Here, the website takes whatever text the user types into the search box and pastes it directly into the database command.
+   - For example: If you type "Electronics", the command becomes "Find everything where category is 'Electronics'".
+   - The problem: An attacker can type special database command words instead of a normal category. Because the website blindly pastes this text into the command, the database executes the attacker's hidden instructions. This can allow attackers to steal sensitive data, like a list of users and passwords!
+
+2. The Secure Search (/secure-search)
+   - Here, the website uses a "placeholder" (a question mark ?) instead of directly pasting the user's text.
+   - It sends the command and the user's input to the database separately.
+   - Because the command and the data are separated, the database knows exactly what is an instruction and what is just plain text. Even if an attacker types malicious commands, the database simply treats it as a weird category name and safely searches for it, returning no results instead of getting hacked.
+
+In Summary:
+-----------
+This project lets you act as a "hacker" to attack the vulnerable search page using special text inputs (SQL injection payloads) to steal hidden information. Then, you can see how the secure search page is completely protected against the same attacks just by using safe programming practices!
