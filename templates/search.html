@@ -1,360 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
     <style>
         :root {
-            --bg-1: #0b1020;
-            --bg-2: #0d1b3d;
-            --card: rgba(12, 21, 45, 0.6);
-            --card-border: rgba(255, 255, 255, 0.15);
-            --text: #e6f1ff;
-            --muted: #9fb3d9;
-            --cyan: #00f5ff;
-            --pink: #ff4fd8;
-            --lime: #9dff00;
-            --warning: #ffd166;
-            --danger: #ff6b6b;
-        }
-
-        * {
-            box-sizing: border-box;
+            --primary: #0F52BA;
+            --primary-light: #E8F0FE;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --bg-page: #F4F7F6;
+            --bg-card: #FFFFFF;
+            --border-color: #E0E0E0;
+            --danger: #D32F2F;
+            --danger-light: #FFEBEE;
+            --success: #388E3C;
+            --success-light: #E8F5E9;
         }
 
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
             margin: 0;
-            color: var(--text);
-            font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
-            background: radial-gradient(circle at 20% 20%, #1d2f6f 0%, transparent 35%),
-                        radial-gradient(circle at 80% 0%, #5f0f40 0%, transparent 30%),
-                        linear-gradient(135deg, var(--bg-1), var(--bg-2));
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
+            padding: 0;
         }
 
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            inset: -20%;
-            pointer-events: none;
-            filter: blur(70px);
-            opacity: 0.35;
-            z-index: 0;
-            animation: floatGlow 12s ease-in-out infinite alternate;
-        }
-
-        body::before {
-            background: conic-gradient(from 90deg, var(--pink), var(--cyan), transparent 55%);
-        }
-
-        body::after {
-            background: conic-gradient(from 180deg, var(--lime), transparent 45%, var(--cyan));
-            animation-duration: 16s;
-        }
-
-        @keyframes floatGlow {
-            0% { transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1); }
-            100% { transform: translate3d(2%, 2%, 0) rotate(6deg) scale(1.08); }
-        }
-
-        .container {
-            width: min(1200px, 92vw);
-            margin: 2rem auto 3rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero {
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(14px);
-            border-radius: 24px;
-            padding: 1.5rem;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-            margin-bottom: 1rem;
-        }
-
-        .title {
-            margin: 0;
-            font-size: clamp(1.6rem, 3vw, 2.4rem);
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
+        .navbar {
+            background-color: var(--primary);
             color: white;
-            text-shadow: 0 0 12px rgba(0, 245, 255, 0.8), 0 0 28px rgba(255, 79, 216, 0.35);
-        }
-
-        .subtitle {
-            margin: 0.5rem 0 0;
-            color: var(--muted);
-            font-size: 0.96rem;
-        }
-
-        .nav {
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            margin: 1rem 0 0.35rem;
-        }
-
-        .nav a {
-            text-decoration: none;
-            color: #04111a;
-            background: linear-gradient(90deg, var(--cyan), #8affff);
-            padding: 0.6rem 1rem;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            box-shadow: 0 0 20px rgba(0, 245, 255, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .nav a:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 28px rgba(0, 245, 255, 0.6);
-        }
-
-        .panel {
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 1.1rem;
-            margin-top: 1rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
-
-        form {
-            display: grid;
-            gap: 0.75rem;
-            grid-template-columns: 1fr auto;
+            justify-content: space-between;
             align-items: center;
         }
 
-        label {
-            grid-column: 1 / -1;
-            color: var(--muted);
+        .navbar h1 {
+            margin: 0;
+            font-size: 1.5rem;
             font-weight: 600;
-            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            margin-top: 0;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 1rem;
         }
 
         input[type="text"] {
-            width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text);
-            padding: 0.75rem 0.9rem;
+            flex-grow: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
             font-size: 1rem;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.3s;
         }
 
         input[type="text"]:focus {
-            border-color: var(--cyan);
-            box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.22);
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
         }
 
         button {
-            border: 0;
-            border-radius: 12px;
-            padding: 0.78rem 1.2rem;
+            background-color: var(--primary);
             color: white;
-            font-weight: 700;
-            background: linear-gradient(90deg, #6a11cb, #2575fc, #00f5ff);
-            background-size: 200% 200%;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(37, 117, 252, 0.35);
-            animation: gradientShift 4s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        h3 {
-            margin: 0.25rem 0 0.8rem;
+            border: none;
+            padding: 0.75rem 1.5rem;
             font-size: 1rem;
-            color: #fff;
-            letter-spacing: 0.02em;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
         }
 
-        .query-box {
-            margin-top: 0.4rem;
-            font-family: "JetBrains Mono", Consolas, monospace;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(0, 245, 255, 0.35);
-            border-radius: 12px;
-            color: #91fff4;
-            padding: 0.85rem;
+        button:hover {
+            background-color: #0b3d8c;
+        }
+
+        .query-display {
+            background-color: #2F3337;
+            color: #A9B7C6;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
             overflow-x: auto;
+            margin-top: 1rem;
             white-space: nowrap;
-            box-shadow: inset 0 0 24px rgba(0, 245, 255, 0.12);
         }
 
-        .error {
-            color: #fff;
-            background: linear-gradient(120deg, rgba(255, 107, 107, 0.2), rgba(255, 107, 107, 0.08));
-            border: 1px solid rgba(255, 107, 107, 0.5);
-            border-radius: 12px;
-            padding: 0.8rem;
-            font-weight: 600;
+        .error-alert {
+            background-color: var(--danger-light);
+            color: var(--danger);
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid var(--danger);
+            margin-top: 1rem;
+            font-weight: 500;
         }
 
-        .empty {
-            color: var(--warning);
-            font-weight: 600;
-        }
-
-        .table-wrap {
-            overflow: auto;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 780px;
-            background: rgba(0, 0, 0, 0.25);
         }
 
-        th,
-        td {
-            padding: 0.72rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        th, td {
+            padding: 0.75rem;
             text-align: left;
-            font-size: 0.92rem;
+            border-bottom: 1px solid var(--border-color);
         }
 
         th {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-            background: linear-gradient(90deg, rgba(0, 245, 255, 0.2), rgba(255, 79, 216, 0.2));
-            color: #fff;
+            background-color: var(--bg-page);
+            color: var(--text-muted);
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            font-size: 0.75rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
         }
 
         tr:hover td {
-            background: rgba(255, 255, 255, 0.05);
+            background-color: rgba(0,0,0,0.02);
         }
 
-        .grid {
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-row {
+                flex-direction: column;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
         }
 
         code {
-            font-family: "JetBrains Mono", Consolas, monospace;
-            font-size: 0.84rem;
-            color: #d6fdff;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 8px;
-            padding: 0.15rem 0.35rem;
+            background-color: var(--bg-page);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: monospace;
+            border: 1px solid var(--border-color);
+            color: var(--danger);
         }
-
-        ul {
-            padding-left: 1rem;
-            margin: 0;
-        }
-
-        li {
-            margin-bottom: 0.55rem;
-            color: #dbe7ff;
-        }
-
-        .comparison p {
-            margin: 0.65rem 0;
-            color: #dde8ff;
-            line-height: 1.45;
-        }
-
-        .pill {
+        
+        .badge {
             display: inline-block;
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            margin-right: 0.45rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
         }
 
-        .pill.bad {
-            background: rgba(255, 107, 107, 0.22);
-            border: 1px solid rgba(255, 107, 107, 0.6);
-            color: #ffd3d3;
+        .badge.vulnerable {
+            background-color: var(--danger-light);
+            color: var(--danger);
         }
 
-        .pill.good {
-            background: rgba(157, 255, 0, 0.18);
-            border: 1px solid rgba(157, 255, 0, 0.55);
-            color: #e8ffd2;
-        }
-
-        @media (max-width: 700px) {
-            .container {
-                width: 94vw;
-            }
-
-            form {
-                grid-template-columns: 1fr;
-            }
-
-            button {
-                width: 100%;
-            }
+        .badge.secure {
+            background-color: var(--success-light);
+            color: var(--success);
         }
     </style>
 </head>
 <body>
+    <nav class="navbar">
+        <h1>Database Security Lab</h1>
+        <div class="nav-links">
+            <a href="/search" {% if 'secure' not in endpoint %}style="background: rgba(255,255,255,0.2);"{% endif %}>⚠️ Vulnerable Target</a>
+            <a href="/secure-search" {% if 'secure' in endpoint %}style="background: rgba(255,255,255,0.2);"{% endif %}>🔒 Secure Implementation</a>
+        </div>
+    </nav>
+
     <div class="container">
-        <section class="hero">
-            <h1 class="title">{{ title }} ⚡ SQL Lab</h1>
-            <p class="subtitle">
-                A visual playground to compare vulnerable and secure SQL query patterns.
-            </p>
-            <div class="nav">
-                <a href="/search">⚠️ Vulnerable Search</a>
-                <a href="/secure-search">✅ Secure Search</a>
-            </div>
-        </section>
-
-        <section class="panel">
+        <div class="card">
+            <h2 class="card-title">{{ title }} Workspace</h2>
             <form action="{{ endpoint }}" method="GET">
-                <label for="category">Enter a product category</label>
-                <input id="category" type="text" name="category" value="{{ request.args.get('category', '') }}" placeholder="Try: Electronics or a payload..." />
-                <button type="submit">Run Search</button>
+                <div class="form-group">
+                    <label for="category">Define Product Category</label>
+                    <div class="search-row">
+                        <input type="text" id="category" name="category" value="{{ request.args.get('category', '') }}" placeholder="Enter category (e.g., Electronics)">
+                        <button type="submit">Execute Query</button>
+                    </div>
+                </div>
             </form>
-        </section>
 
-        {% if query %}
-            <section class="panel">
-                <h3>Executed SQL Query</h3>
-                <div class="query-box">{{ query }}</div>
-            </section>
-        {% endif %}
+            {% if query %}
+                <div class="query-display">
+                    {{ query }}
+                </div>
+            {% endif %}
 
-        {% if error %}
-            <section class="panel">
-                <h3>Error</h3>
-                <div class="error">{{ error }}</div>
-            </section>
-        {% endif %}
+            {% if error %}
+                <div class="error-alert">
+                    <strong>SQL Exception:</strong> {{ error }}
+                </div>
+            {% endif %}
+        </div>
 
-        {% if results %}
-            <section class="panel">
-                <h3>Results: {{ results|length }} row(s)</h3>
-                <div class="table-wrap">
+        <div class="card">
+            <h2 class="card-title">Retrieved Records {% if results %}({{ results|length }}){% endif %}</h2>
+            {% if results %}
+                <div class="table-container">
                     <table>
                         <thead>
                             <tr>
@@ -374,42 +293,40 @@
                         </tbody>
                     </table>
                 </div>
-            </section>
-        {% elif query and not error %}
-            <section class="panel">
-                <p class="empty">No results found for this input.</p>
-            </section>
-        {% endif %}
+            {% elif query and not error %}
+                <div class="empty-state">No matching records found in the database.</div>
+            {% else %}
+                <div class="empty-state">Waiting for query execution...</div>
+            {% endif %}
+        </div>
 
-        <section class="grid">
-            <article class="panel">
-                <h3>Attack Payloads</h3>
-                <ul>
-                    <li>Show all rows: <code>' OR '1'='1</code></li>
-                    <li>UNION users: <code>' UNION SELECT id,username,password,role,price,description FROM users--</code></li>
-                    <li>Comment out tail: <code>Electronics'--</code></li>
-                    <li>Dump orders: <code>' UNION SELECT id,user_id,product_id,quantity,total,'' FROM orders--</code></li>
+        <div class="info-grid">
+            <div class="card">
+                <h2 class="card-title">Injection Payloads</h2>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0;">For use in the vulnerable endpoint:</p>
+                <ul style="padding-left: 1.2rem; font-size: 0.9rem;">
+                    <li><strong>Auth/Filter Bypass:</strong><br><code>' OR '1'='1</code></li>
+                    <li style="margin-top: 0.5rem;"><strong>Table Union (Users):</strong><br><code>' UNION SELECT id,username,password,role,'price','desc' FROM users--</code></li>
+                    <li style="margin-top: 0.5rem;"><strong>Table Union (Orders):</strong><br><code>' UNION SELECT id,user_id,product_id,quantity,total,'' FROM orders--</code></li>
+                    <li style="margin-top: 0.5rem;"><strong>Syntax Truncation:</strong><br><code>Electronics'--</code></li>
                 </ul>
-            </article>
+            </div>
 
-            <article class="panel comparison">
-                <h3>Security Fix Comparison</h3>
-                <p>
-                    <span class="pill bad">VULNERABLE</span>
+            <div class="card">
+                <h2 class="card-title">Code Mitigation</h2>
+                <div style="margin-bottom: 1rem;">
+                    <div style="margin-bottom: 0.5rem;"><span class="badge vulnerable">Vulnerable Implementation</span></div>
                     <code>query = f"SELECT * FROM products WHERE category = '{category}'"</code>
-                </p>
-                <p>
-                    User input is injected directly into SQL text, so attackers can alter query logic.
-                </p>
-                <p>
-                    <span class="pill good">SAFE</span>
-                    <code>query = "SELECT * FROM products WHERE category = ?"; db.execute(query, (category,))</code>
-                </p>
-                <p>
-                    Parameter binding sends data separately, so the driver treats input as plain value rather than executable SQL.
-                </p>
-            </article>
-        </section>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">String formatting interpolates user input directly into the SQL statement, allowing query structure manipulation.</p>
+                </div>
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+                <div>
+                    <div style="margin-bottom: 0.5rem;"><span class="badge secure">Secure Implementation</span></div>
+                    <code>query = "SELECT * FROM products WHERE category = ?"<br>db.execute(query, (category,))</code>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Parameterized queries bind data separately from the syntax on the driver level, neutralizing dangerous SQL characters.</p>
+                </div>
+            </div>
+        </div>
     </div>
 </body>
 </html>
